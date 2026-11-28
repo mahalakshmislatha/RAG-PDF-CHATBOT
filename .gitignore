@@ -3,3 +3,5 @@ __pycache__/
 .env
 *.pyc
 *.pdf
+chunks.pkl
+faiss_index.bin

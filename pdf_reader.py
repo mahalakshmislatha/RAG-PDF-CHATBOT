@@ -1,20 +1,27 @@
 
 from pypdf import PdfReader
 
-def read_pdf(file_path):
+def extract_text(pdf_path):
 
-    reader = PdfReader(file_path)
+    reader = PdfReader(pdf_path)
 
     text = ""
 
-    for page in reader.pages:
-        text += page.extract_text() or ""
+    for page_number, page in enumerate(reader.pages, start=1):
+
+        page_text = page.extract_text()
+
+        if page_text:
+            text += f"\n--- Page {page_number} ---\n"
+            text += page_text
 
     return text
 
 
 if __name__ == "__main__":
 
-    pdf_text = read_pdf("sample.pdf")
+    extracted_text = extract_text("sample.pdf")
 
-    print(pdf_text)
+    print("PDF TEXT EXTRACTION SUCCESSFUL!")
+
+    print(extracted_text)
